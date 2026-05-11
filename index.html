@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | BIU Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); 
+            min-height: screen;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
+        }
+        .fade-up {
+            animation: fadeUp 1s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-6">
+    
+    <div class="glass-card max-w-4xl w-full p-12 md:p-20 rounded-[40px] text-center fade-up">
+        <div class="w-20 h-20 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-4xl font-bold mx-auto mb-8 shadow-lg shadow-blue-200">
+            B
+        </div>
+
+        <h1 class="text-4xl md:text-6xl font-bold text-slate-900 mb-6 tracking-tight leading-tight">
+            BRAHMAPUTRA <br>
+            <span class="text-blue-600 font-light italic">International University</span>
+        </h1>
+
+        <div class="h-1.5 w-16 bg-blue-600 mx-auto mb-8 rounded-full opacity-20"></div>
+
+        <p class="text-slate-500 text-lg md:text-xl max-w-xl mx-auto leading-relaxed mb-12 font-light">
+            Welcome to the Faculty Management System. Digitalizing attendance records for the <span class="font-semibold text-slate-700">Department of CSE</span>.
+        </p>
+
+        <a href="login.html" class="inline-flex items-center bg-slate-900 text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-blue-700 transition-all transform hover:-translate-y-1 shadow-xl active:scale-95 group">
+            Open Faculty Portal
+            <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </a>
+    </div>
+
+    <div class="mt-12 flex space-x-10 text-slate-400 text-[11px] font-bold uppercase tracking-[0.2em] fade-up" style="animation-delay: 0.5s;">
+        <span class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span> Cloud Synced</span>
+        <span class="flex items-center"><span class="w-2 h-2 bg-blue-400 rounded-full mr-2"></span> CSE 13th Batch</span>
+        <span class="flex items-center"><span class="w-2 h-2 bg-slate-400 rounded-full mr-2"></span> Secure Access</span>
+    </div>
+
+</body>
+</html>

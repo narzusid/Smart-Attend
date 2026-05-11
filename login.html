@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Login | University Attendance System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background: #F8FAFC; }
+        .login-card { 
+            background: #FFFFFF; 
+            border: 1px solid #E2E8F0; 
+            border-radius: 24px; 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); 
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="login-card w-full max-w-md p-10">
+        <div class="text-center mb-10">
+            <div class="w-14 h-14 bg-black rounded-2xl flex items-center justify-center text-white font-bold text-xl mx-auto mb-6">S</div>
+            <h2 class="text-3xl font-bold text-gray-900">Faculty Login</h2>
+            <p class="text-gray-400 mt-2 text-sm">Smart-Attend University Portal</p>
+        </div>
+
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-1">Official Email</label>
+                <input type="email" id="email" required placeholder="admin@university.edu" 
+                    class="w-full mt-2 px-6 py-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition">
+            </div>
+            <div>
+                <label class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-1">Secure Password</label>
+                <input type="password" id="password" required placeholder="••••••••" 
+                    class="w-full mt-2 px-6 py-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition">
+            </div>
+            
+            <button type="submit" class="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition transform hover:-translate-y-1 shadow-xl">
+                Authenticate & Access
+            </button>
+        </form>
+        
+        <div class="mt-8 pt-8 border-t border-gray-50 text-center">
+            <p class="text-gray-400 text-[11px] font-medium tracking-widest uppercase">System Protected by Cloud Database</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+
+            // Simple Logic for Project Demo
+            if(email === 'admin@cse.com' && pass === '123456') {
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Authentication Failed: Invalid Email or Password');
+            }
+        });
+    </script>
+</body>
+</html>
