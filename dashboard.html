@@ -3,209 +3,253 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart-Attend | BIU Faculty Portal</title>
-    
+    <title>BIU | Smart Attendance System</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
     <style>
-        body { font-family: 'Outfit', sans-serif; background-color: #FDFDFD; color: #1A1A1A; }
-
-        .side-nav {
-            width: 85px;
-            background: #FFFFFF;
-            border-right: 1px solid #F0F0F0;
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .sidebar { background-color: #0f172a; }
+        
+        /* Hover Effects for Buttons */
+        .nav-link { 
+            display: flex; align-items: center; gap: 12px; padding: 12px 16px; 
+            border-radius: 12px; color: #94a3b8; font-weight: 600; transition: all 0.3s ease; cursor: pointer; 
         }
+        .nav-link:hover { background-color: #1e293b; color: #ffffff; transform: translateX(5px); }
+        .active-nav { background-color: #4f46e5; color: #ffffff; }
+        .active-nav:hover { background-color: #4338ca; }
 
-        .main-container {
-            background: #FFFFFF;
-            border: 1px solid #F0F0F0;
-            border-radius: 32px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-        }
+        .btn-hover { transition: all 0.3s ease; }
+        .btn-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); filter: brightness(1.1); }
 
-        .stat-card {
-            background: #F9FAFB;
-            border-radius: 24px;
-            padding: 24px;
-            border: 1px solid #F0F0F0;
-        }
+        .glass-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
 
-        .attendance-row { border-bottom: 1px solid #F8F8F8; transition: all 0.2s ease; }
-        .attendance-row:hover { background-color: #FAFAFA; }
+        /* Green Pulse Animation */
+        .pulse-dot { height: 8px; width: 8px; background-color: #22c55e; border-radius: 50%; display: inline-block; position: relative; }
+        .pulse-dot::after { content: ''; width: 100%; height: 100%; background: #22c55e; border-radius: 50%; position: absolute; animation: pulse 1.5s infinite; opacity: 0.5; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(3); opacity: 0; } }
 
-        .status-dot { height: 8px; width: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
-
-        .custom-check {
-            width: 24px; height: 24px; border-radius: 8px; border: 2px solid #E0E0E0;
-            appearance: none; cursor: pointer; position: relative; transition: all 0.3s;
-        }
-
-        .custom-check:checked { background-color: #000000; border-color: #000000; }
-        .custom-check:checked::after {
-            content: '✓'; color: white; position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%); font-size: 14px;
-        }
-
-        .btn-black {
-            background: #000000; color: #FFFFFF; padding: 12px 32px;
-            border-radius: 14px; font-weight: 600; transition: opacity 0.2s;
-        }
+        /* Initial Screen Style */
+        #welcomeScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 60vh; text-align: center; }
     </style>
 </head>
 <body class="flex min-h-screen">
 
-    <aside class="side-nav hidden md:flex flex-col items-center py-10 sticky top-0 h-screen">
-        <div class="mb-12">
-            <div class="w-12 h-12 bg-black rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-gray-200 cursor-default">S</div>
+    <!-- Sidebar -->
+    <aside class="sidebar w-68 hidden md:flex flex-col p-6 shrink-0">
+        <div class="flex items-center gap-3 mb-12 px-2">
+            <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center p-1 shadow-sm">
+                <img src="image_e89505.jpg" alt="BIU Logo" class="w-full h-full object-contain">
+            </div>
+            <span class="text-white font-bold text-xl uppercase tracking-tight">BRIU <span class="text-white-400">Admin</span></span>
         </div>
         
-        <nav class="flex flex-col gap-10 flex-1">
-            <div onclick="location.href='dashboard.html'" class="flex flex-col items-center gap-1 cursor-pointer group">
-                <div class="p-3 bg-gray-50 rounded-xl text-gray-400 group-hover:text-black group-hover:bg-gray-100 transition">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-                </div>
-                <span class="text-[10px] font-bold text-gray-300 group-hover:text-black uppercase tracking-wider transition">Home</span>
+        <nav class="space-y-2 flex-1">
+            <div onclick="startSession('attendance')" id="btn-attendance" class="nav-link">
+                <i data-lucide="check-square"></i> Take Attendance
             </div>
-
-            <div class="flex flex-col items-center gap-1 cursor-pointer group">
-                <div class="p-3 rounded-xl text-gray-400 group-hover:text-black group-hover:bg-gray-100 transition">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
-                </div>
-                <span class="text-[10px] font-bold text-gray-300 group-hover:text-black uppercase tracking-wider transition">User</span>
+            <div onclick="startSession('records')" id="btn-records" class="nav-link">
+                <i data-lucide="bar-chart-3"></i> Academic Records
             </div>
         </nav>
 
-        <div onclick="handleLogout()" class="flex flex-col items-center gap-1 cursor-pointer group mb-4">
-            <div class="p-3 rounded-xl text-gray-300 group-hover:text-red-500 group-hover:bg-red-50 transition">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                    <polyline points="16 17 21 12 16 7"></polyline>
-                    <line x1="21" y1="12" x2="9" y2="12"></line>
-                </svg>
-            </div>
-            <span class="text-[10px] font-bold text-gray-300 group-hover:text-red-500 uppercase tracking-wider transition">Logout</span>
+        <!-- Exit Button -->
+        <div class="pt-6 border-t border-slate-800">
+            <button onclick="exitSystem()" class="w-full nav-link text-rose-400 hover:bg-rose-500/10">
+                <i data-lucide="log-out"></i> Exit System
+            </button>
         </div>
     </aside>
 
-    <main class="flex-1 p-4 md:p-12">
-        <div class="max-w-6xl mx-auto">
+    <!-- Main Content -->
+    <main class="flex-1 p-8 md:p-12 overflow-y-auto">
+        <div class="max-w-5xl mx-auto">
             
-            <div class="flex justify-between items-end mb-12">
-                <div>
-                    <span class="text-[10px] font-bold tracking-[0.4em] text-blue-600 uppercase">Faculty Portal</span>
-                    <h1 class="text-4xl font-semibold mt-1">Smart-Attend</h1>
-                    <p class="text-gray-500 mt-2 italic text-sm">Brahmaputra International University • CSE 13th Batch</p>
+            <!-- Welcome Initial Screen -->
+            <div id="welcomeScreen">
+                <div class="w-20 h-20 bg-indigo-50 rounded-3xl flex items-center justify-center text-indigo-600 mb-6">
+                    <i data-lucide="shield-check" class="w-10 h-10"></i>
                 </div>
+                <h1 class="text-4xl font-black text-slate-900 italic mb-2">Smart Attendance System</h1>
+                <p class="text-slate-500 font-medium mb-8">Please select an option from the sidebar to begin.</p>
                 <div class="flex gap-4">
-                    <button class="px-6 py-3 border border-gray-200 rounded-2xl font-semibold text-sm hover:bg-gray-50 transition">Export CSV</button>
-                    <button onclick="saveAttendance()" class="btn-black text-sm shadow-xl shadow-gray-100 hover:opacity-80 transition">Save Register</button>
+                    <button onclick="startSession('attendance')" class="btn-hover bg-indigo-600 text-white px-8 py-3 rounded-2xl font-bold text-sm uppercase tracking-widest">Get Started</button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 text-center md:text-left">
-                <div class="stat-card">
-                    <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">Class Average</p>
-                    <p class="text-3xl font-bold mt-2">74.2%</p>
+            <!-- Content Area (Initially Hidden) -->
+            <div id="mainUI" class="hidden">
+                <header class="flex justify-between items-start mb-10">
+                    <div>
+                        <div class="flex items-center gap-3 mb-1">
+                            <h1 class="text-3xl font-extrabold text-slate-900 italic">Smart Attendance System</h1>
+                            <div id="dbStatus" class="flex items-center gap-2 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+                                <span class="pulse-dot"></span>
+                                <span class="text-[10px] font-black text-emerald-700 uppercase tracking-widest">MongoDB Live</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 font-medium">Brahmaputra International University • CSE Batch 13</p>
+                    </div>
+                    
+                    <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2">
+                        <span class="text-[10px] font-bold text-slate-400 px-2 uppercase">Date:</span>
+                        <input type="date" id="attDate" class="outline-none text-sm font-bold text-indigo-600 bg-transparent">
+                    </div>
+                </header>
+
+                <!-- TAB 1: ATTENDANCE SESSION -->
+                <div id="tab-attendance" class="tab-content">
+                    <div class="flex justify-between items-center mb-6">
+                        <button onclick="generatePDF()" class="btn-hover bg-emerald-600 text-white px-6 py-2.5 rounded-xl text-xs font-bold shadow-lg uppercase">
+                            DOWNLOAD PDF REPORT
+                        </button>
+                        <p class="text-xs font-bold text-slate-400 italic">Mark the students who are Present today</p>
+                    </div>
+
+                    <div class="glass-card overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b bg-slate-50/50">
+                                    <th class="py-5 px-8 text-center w-24">Present?</th>
+                                    <th class="py-5 px-4">Roll ID</th>
+                                    <th class="py-5 px-4">Student Name</th>
+                                    <th class="py-5 text-center">Live Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceList"></tbody>
+                        </table>
+                    </div>
                 </div>
-                <div class="stat-card">
-                    <p class="text-xs text-emerald-500 font-bold uppercase tracking-widest">Eligible</p>
-                    <p class="text-3xl font-bold mt-2 text-emerald-600">14</p>
-                </div>
-                <div class="stat-card">
-                    <p class="text-xs text-rose-400 font-bold uppercase tracking-widest">Short-Attend</p>
-                    <p class="text-3xl font-bold mt-2 text-rose-500">03</p>
+
+                <!-- TAB 2: ACADEMIC RECORDS -->
+                <div id="tab-records" class="tab-content">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        <div class="glass-card p-6 border-b-4 border-b-emerald-500">
+                            <p class="text-xs font-bold text-emerald-500 uppercase tracking-widest">Eligible (60%+)</p>
+                            <h3 class="text-3xl font-black mt-2 text-slate-800" id="rec-eligible">0</h3>
+                        </div>
+                        <div class="glass-card p-6 border-b-4 border-b-rose-500">
+                            <p class="text-xs font-bold text-rose-500 uppercase tracking-widest">Shortage (At Risk)</p>
+                            <h3 class="text-3xl font-black mt-2 text-slate-800" id="rec-risk">0</h3>
+                        </div>
+                    </div>
+                    <div class="glass-card overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b bg-slate-50/50">
+                                    <th class="py-5 px-8">Roll ID</th>
+                                    <th class="py-5 px-4">Full Name</th>
+                                    <th class="py-5 text-center">Cumulative %</th>
+                                    <th class="py-5 text-right px-8">Eligibility Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recordsList"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
-            <div class="main-container overflow-hidden">
-                <table class="w-full text-left">
-                    <thead>
-                        <tr class="bg-gray-50/50 text-[11px] font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100">
-                            <th class="px-8 py-6">ID</th>
-                            <th class="px-8 py-6">Student Name</th>
-                            <th class="px-8 py-6 text-center">Presence</th>
-                            <th class="px-8 py-6">Status</th>
-                            <th class="px-8 py-6 text-right">Attendance</th>
-                        </tr>
-                    </thead>
-                    <tbody id="studentRows">
-                         </tbody>
-                </table>
-            </div>
-
-            <footer class="mt-8 text-center">
-                <p class="text-[10px] text-gray-400 font-bold tracking-[0.4em] uppercase italic">Smart-Attendance Management System • BRIU 2026</p>
-            </footer>
         </div>
     </main>
 
     <script>
-        const backupStudents = [
-            { id: "1002", name: "Wakil", percent: 88 },
-            { id: "1003", name: "Mst. Iftia Jannat Rinky", percent: 96 },
-            { id: "1004", name: "S. M Taj Uddin", percent: 65 },
-            { id: "1005", name: "Afrid Ahmed", percent: 79 },
-            { id: "1006", name: "Narzu Siddikee", percent: 52 },
-            { id: "1007", name: "Md. Abdul Hamid", percent: 91 },
-            { id: "1008", name: "Rafia Binte Reza", percent: 84 },
-            { id: "1009", name: "Nurjahan Islam", percent: 48 },
-            { id: "1011", name: "Md. Mahfujur Rahman", percent: 77 },
-            { id: "1014", name: "Farhan Jahedi Rony", percent: 68 },
-            { id: "1015", name: "Adal Hasan Suchak", percent: 44 },
-            { id: "1016", name: "Jannatul Nur Janu", percent: 82 },
-            { id: "1017", name: "Md. Rafi Islam", percent: 76 },
-            { id: "1019", name: "Md. Atiqur Rahman", percent: 66 },
-            { id: "1020", name: "Md. Yeasin Arafat Ifty", percent: 89 },
-            { id: "1021", name: "Mrittika Ghosh", percent: 94 },
-            { id: "1023", name: "Md. Wasimul Sami", percent: 60 }
-        ];
+        lucide.createIcons();
+        document.getElementById('attDate').valueAsDate = new Date();
+        let students = [];
 
-        function renderTable(data) {
-            const tbody = document.getElementById('studentRows');
-            tbody.innerHTML = '';
-            data.forEach(s => {
+        // Function to start session and load data
+        async function startSession(tab) {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('mainUI').classList.remove('hidden');
+            
+            if (students.length === 0) {
+                try {
+                    const response = await fetch('http://localhost:5000/api/students');
+                    const data = await response.json();
+                    students = data.map(s => ({ ...s, isPresent: false }));
+                    renderAll();
+                } catch (err) {
+                    console.error("Database Connection Failed!");
+                }
+            }
+            showTab(tab);
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active-nav'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.getElementById('btn-' + tab).classList.add('active-nav');
+            lucide.createIcons();
+        }
+
+        function toggle(index) {
+            students[index].isPresent = !students[index].isPresent;
+            renderAll();
+        }
+
+        function renderAll() {
+            const attBody = document.getElementById('attendanceList');
+            attBody.innerHTML = students.map((s, i) => `
+                <tr class="border-b border-slate-50">
+                    <td class="py-6 px-8 text-center">
+                        <input type="checkbox" ${s.isPresent?'checked':''} onchange="toggle(${i})" class="w-6 h-6 accent-indigo-600 cursor-pointer">
+                    </td>
+                    <td class="py-6 px-4 font-mono text-xs text-slate-400 italic">#${s.id}</td>
+                    <td class="py-6 px-4 font-bold text-slate-900">${s.name}</td>
+                    <td class="py-6 text-center">
+                        <span class="px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest ${s.isPresent?'bg-emerald-50 text-emerald-600':'bg-rose-50 text-rose-600'}">
+                            ${s.isPresent?'Present':'Absent'}
+                        </span>
+                    </td>
+                </tr>`).join('');
+
+            let eli = 0, risk = 0;
+            const recBody = document.getElementById('recordsList');
+            recBody.innerHTML = students.map(s => {
                 const isShort = s.percent < 60;
-                tbody.innerHTML += `
-                    <tr class="attendance-row border-b border-gray-50">
-                        <td class="px-8 py-5 text-xs font-mono text-gray-400">#${s.id}</td>
-                        <td class="px-8 py-5 text-sm font-semibold text-gray-800">${s.name}</td>
-                        <td class="px-8 py-5 text-sm font-bold text-center ${isShort ? 'text-rose-500' : 'text-emerald-600'}">${s.percent}%</td>
-                        <td class="px-8 py-5">
-                            <span class="flex items-center text-[10px] font-bold uppercase tracking-wider ${isShort ? 'text-rose-500' : 'text-emerald-600'}">
-                                <span class="status-dot ${isShort ? 'bg-rose-500' : 'bg-emerald-600'}"></span>
-                                ${isShort ? 'Short-Attend' : 'Eligible'}
-                            </span>
-                        </td>
-                        <td class="px-8 py-5 text-right">
-                            <input type="checkbox" checked class="custom-check">
-                        </td>
-                    </tr>
-                `;
-            });
+                if(isShort) risk++; else eli++;
+                return `
+                <tr class="border-b border-slate-50">
+                    <td class="py-6 px-8 font-mono text-xs text-slate-400 italic">#${s.id}</td>
+                    <td class="py-6 px-4 font-bold text-slate-900">${s.name}</td>
+                    <td class="py-6 text-center font-black ${isShort?'text-rose-500':'text-emerald-600'}">${s.percent}%</td>
+                    <td class="py-6 text-right px-8">
+                        <span class="px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest ${isShort?'bg-rose-50 text-rose-600':'bg-emerald-50 text-emerald-600'}">
+                            ${isShort?'Shortage':'Eligible'}
+                        </span>
+                    </td>
+                </tr>`;
+            }).join('');
+            
+            document.getElementById('rec-eligible').innerText = eli;
+            document.getElementById('rec-risk').innerText = risk;
         }
 
-        async function fetchStudents() {
-            try {
-                const response = await fetch('http://localhost:5000/api/students');
-                const data = await response.json();
-                renderTable(data);
-            } catch (error) {
-                renderTable(backupStudents);
+        function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const date = document.getElementById('attDate').value;
+            doc.setFontSize(20);
+            doc.text("BRIU ATTENDANCE REPORT", 14, 20);
+            doc.setFontSize(10);
+            doc.text("DATE: " + date, 14, 28);
+            const rows = students.map(s => [s.id, s.name, s.isPresent ? 'PRESENT' : 'ABSENT', s.percent + "%", s.percent < 60 ? 'SHORTAGE' : 'ELIGIBLE']);
+            doc.autoTable({ startY: 35, head: [['ID', 'NAME', 'TODAY', 'AVG %', 'ELIGIBILITY']], body: rows, theme: 'grid', headStyles: { fillColor: [79, 70, 229] } });
+            doc.save("Attendance_Report_" + date + ".pdf");
+        }
+
+        function exitSystem() {
+            if(confirm("Are you sure you want to exit?")) {
+                window.location.href = "login.html"; // Redirects to login page
             }
         }
-
-        function saveAttendance() {
-            alert('Cloud Synchronized: Smart-Attend Records Updated.');
-        }
-
-        function handleLogout() {
-            if (confirm("Logout from Smart-Attend Portal?")) {
-                window.location.href = 'login.html';
-            }
-        }
-
-        fetchStudents();
     </script>
 </body>
 </html>

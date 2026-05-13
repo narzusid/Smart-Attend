@@ -3,61 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faculty Login | University Attendance System</title>
+    <title>Faculty Login | BIU Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Outfit', sans-serif; background: #F8FAFC; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
+            background-size: 30px 30px;
+        }
         .login-card { 
             background: #FFFFFF; 
-            border: 1px solid #E2E8F0; 
-            border-radius: 24px; 
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); 
+            border: 1px solid #e2e8f0; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); 
+        }
+        .biu-navy { color: #1e3a5f; }
+        .bg-biu-navy { background-color: #1e3a5f; }
+        
+        /* Loading Animation */
+        .loader {
+            border-top-color: #1e3a5f;
+            animation: spinner 1.5s linear infinite;
+        }
+        @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body class="flex items-center justify-center min-h-screen p-4">
     <div class="login-card w-full max-w-md p-10">
-        <div class="text-center mb-10">
-            <div class="w-14 h-14 bg-black rounded-2xl flex items-center justify-center text-white font-bold text-xl mx-auto mb-6">S</div>
-            <h2 class="text-3xl font-bold text-gray-900">Faculty Login</h2>
-            <p class="text-gray-400 mt-2 text-sm">Smart-Attend University Portal</p>
+        <div class="text-center mb-8">
+            <!-- University Logo -->
+            <img src="image_e89505.jpg" alt="BIU Logo" class="w-20 h-20 mx-auto mb-4 object-contain">
+            <h2 class="text-2xl font-extrabold biu-navy uppercase tracking-tight">Faculty Login</h2>
+            <p class="text-slate-400 mt-2 text-xs font-bold uppercase tracking-widest">Department of CSE</p>
         </div>
 
-        <form id="loginForm" class="space-y-6">
+        <form id="loginForm" class="space-y-5">
             <div>
-                <label class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-1">Official Email</label>
-                <input type="email" id="email" required placeholder="admin@university.edu" 
-                    class="w-full mt-2 px-6 py-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition">
+                <label class="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest ml-1">Official ID / Email</label>
+                <input type="email" id="email" required placeholder="faculty@biu.edu" 
+                    class="w-full mt-2 px-5 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition text-sm">
             </div>
             <div>
-                <label class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-1">Secure Password</label>
+                <label class="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest ml-1">Secure Password</label>
                 <input type="password" id="password" required placeholder="••••••••" 
-                    class="w-full mt-2 px-6 py-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition">
+                    class="w-full mt-2 px-5 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition text-sm">
             </div>
             
-            <button type="submit" class="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition transform hover:-translate-y-1 shadow-xl">
-                Authenticate & Access
+            <button type="submit" id="submitBtn" class="w-full bg-biu-navy text-white py-3.5 rounded-lg font-bold text-sm hover:opacity-95 transition transform active:scale-95 shadow-md flex justify-center items-center">
+                <span id="btnText">Authenticate & Access</span>
+                <div id="loader" class="hidden loader w-5 h-5 border-2 border-slate-200 rounded-full ml-3"></div>
             </button>
         </form>
         
-        <div class="mt-8 pt-8 border-t border-gray-50 text-center">
-            <p class="text-gray-400 text-[11px] font-medium tracking-widest uppercase">System Protected by Cloud Database</p>
+        <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+            <p class="text-slate-400 text-[9px] font-bold tracking-[0.2em] uppercase">Brahmaputra International University Security</p>
         </div>
     </div>
 
     <script>
         document.getElementById('loginForm').addEventListener('submit', function(e) {
             e.preventDefault();
+            
             const email = document.getElementById('email').value;
             const pass = document.getElementById('password').value;
+            const btnText = document.getElementById('btnText');
+            const loader = document.getElementById('loader');
+            const submitBtn = document.getElementById('submitBtn');
 
-            // Simple Logic for Project Demo
-            if(email === 'admin@cse.com' && pass === '123456') {
-                window.location.href = 'dashboard.html';
-            } else {
-                alert('Authentication Failed: Invalid Email or Password');
-            }
+            // Visual Feedback for "Processing"
+            btnText.innerText = "Verifying Credentials...";
+            loader.classList.remove('hidden');
+            submitBtn.disabled = true;
+
+            // Simple Delay to simulate database check
+            setTimeout(() => {
+                if(email === 'admin@cse.com' && pass === '123456') {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert('Authentication Failed: Invalid Email or Password');
+                    btnText.innerText = "Authenticate & Access";
+                    loader.classList.add('hidden');
+                    submitBtn.disabled = false;
+                }
+            }, 1500);
         });
     </script>
 </body>
